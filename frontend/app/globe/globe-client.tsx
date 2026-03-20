@@ -134,7 +134,7 @@ async function fetchListingsWithFallback(rawBase: string | undefined): Promise<R
 
   for (const base of candidates) {
     try {
-      const res = await fetch(`${base}/properties/search/hybrid`);
+      const res = await fetch(`${base}/properties/search/hybrid?limit=1000`);
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} from ${base}`);
       }
