@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "name": "trusted_eu_provider",
+      "kind": "licensed_api",
+      "source_tier": "licensed_api",
+      "country": "UK",
+      "region": "Europe",
+      "url": "https://licensed-provider.example.com/v1/listings",
+      "auth_header": "Authorization",
+      "auth_token": "Bearer REPLACE_WITH_TOKEN",
+      "data_path": "data.items",
+      "currency_default": "GBP",
+      "property_type_default": "apartment"
+    },
+    {
+      "name": "city_open_data_csv",
+      "kind": "open_csv",
+      "source_tier": "open_dataset",
+      "country": "France",
+      "region": "Europe",
+      "path": "open_eu_listings.csv",
+      "currency_default": "EUR",
+      "property_type_default": "apartment"
+    }
+  ],
+  "expected_coverage": {
+    "Europe": ["UK", "France", "Germany", "Spain", "Italy"]
+  }
+}

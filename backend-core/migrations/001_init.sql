@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS properties (
     bhk                 INT NOT NULL,
     area_sqft           INT,
     property_type       VARCHAR(50),
+    image_urls          TEXT[],
     city                VARCHAR(100),
     locality            VARCHAR(150),
     coordinates         GEOGRAPHY(POINT, 4326) NOT NULL,

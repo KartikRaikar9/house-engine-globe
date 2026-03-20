@@ -77,6 +77,29 @@ services:
     ports:
       - "8001:8000"
 
+  ml-pipeline:
+    build:
+      context: ../ml-service
+      dockerfile: Dockerfile
+    container_name: aeroabode-ml-pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/aeroabode
+    command:
+      - python
+      - -m
+      - pipeline.schedule_pipeline
+      - --config
+      - /app/pipeline/examples/pipeline.config.json
+      - --out
+      - /app/pipeline/output
+      - --load-db
+      - --interval-minutes
+      - "360"
+    restart: unless-stopped
+
   frontend:
     build:
       context: ../frontend
@@ -85,7 +108,8 @@ services:
     depends_on:
       - backend-core
     environment:
-      NEXT_PUBLIC_BACKEND_URL: http://backend-core:4000/api
+      NEXT_PUBLIC_BACKEND_URL: http://localhost:4000/api
+      BACKEND_INTERNAL_URL: http://backend-core:4000/api
     ports:
       - "3000:3000"
 

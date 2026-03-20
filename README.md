@@ -21,6 +21,7 @@ This starts:
 - `minio` – S3-compatible object storage (console at `http://localhost:9001`)
 - `backend-core` – NestJS API on `http://localhost:4000/api`
 - `ml-service` – FastAPI embeddings service on `http://localhost:8001`
+- `ml-pipeline` – scheduled ingestion runner that loads listings into Postgres every 6 hours
 - `frontend` – Next.js frontend on `http://localhost:3000`
 
 To view container status:
@@ -73,6 +74,43 @@ docker exec -i aeroabode-postgres psql -U postgres -d aeroabode -c "SELECT COUNT
 ```
 
 Note: seeded data is synthetic/demo content, not live real-world listings.
+
+### Multi-source ingestion pipeline
+
+The repository now includes a listing ingestion pipeline under `ml-service/pipeline` designed for:
+
+- Licensed API feeds + open datasets
+- Region-first rollout and country-by-country expansion
+- Schema normalization
+- Deduplication and freshness scoring
+- Explicit coverage-gap reporting
+
+Run from `ml-service`:
+
+```bash
+python -m pipeline.run_pipeline --config pipeline/examples/pipeline.config.json --out pipeline/output
+```
+
+Load deduped output straight into Postgres for immediate app search visibility:
+
+```bash
+python -m pipeline.run_pipeline --config pipeline/examples/pipeline.config.json --out pipeline/output --load-db --database-url "postgresql://postgres:postgres@localhost:5432/aeroabode"
+```
+
+Run on schedule (every 6 hours):
+
+```bash
+python -m pipeline.schedule_pipeline --config pipeline/examples/pipeline.config.json --out pipeline/output --load-db --database-url "postgresql://postgres:postgres@localhost:5432/aeroabode" --interval-minutes 360
+```
+
+Output files:
+
+- `pipeline/output/normalized_listings.jsonl`
+- `pipeline/output/coverage_report.json`
+
+In Docker Compose, this load path is wired automatically via the `ml-pipeline` service, so newly ingested records appear in backend search endpoints without running manual commands.
+
+Coverage reports intentionally list missing countries by region instead of claiming global completeness.
 
 ### Local (non-Docker) workflow
 

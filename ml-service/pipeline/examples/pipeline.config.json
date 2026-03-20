@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "open_europe_csv",
+      "kind": "open_csv",
+      "source_tier": "open_dataset",
+      "country": "Unknown",
+      "region": "Europe",
+      "path": "open_eu_listings.csv",
+      "currency_default": "INR",
+      "property_type_default": "apartment"
+    },
+    {
+      "name": "licensed_apac_api_mock",
+      "kind": "open_csv",
+      "source_tier": "licensed_api",
+      "country": "Unknown",
+      "region": "APAC",
+      "path": "licensed_apac_flat.csv",
+      "currency_default": "INR",
+      "property_type_default": "apartment"
+    }
+  ],
+  "expected_coverage": {
+    "Europe": ["UK", "France", "Germany", "Spain", "Italy"],
+    "APAC": ["Japan", "Singapore", "India", "Australia"],
+    "MiddleEast": ["UAE", "Qatar", "Saudi Arabia"]
+  }
+}

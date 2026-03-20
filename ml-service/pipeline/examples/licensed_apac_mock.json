@@ -1,0 +1,51 @@
+{
+  "results": {
+    "listings": [
+      {
+        "listing_id": "apac-2001",
+        "headline": "Owner posted 2 BHK apartment",
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "APAC",
+        "street": "2-8 Shibuya",
+        "latitude": 35.6762,
+        "longitude": 139.6503,
+        "amount": 3380000,
+        "currency": "INR",
+        "beds": 2,
+        "type": "apartment",
+        "last_updated": "2026-03-17T12:15:00Z"
+      },
+      {
+        "listing_id": "apac-2002",
+        "headline": "Premium 3 BHK listing",
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "APAC",
+        "street": "11 Orchard Rd",
+        "latitude": 1.3521,
+        "longitude": 103.8198,
+        "amount": 3620000,
+        "currency": "INR",
+        "beds": 3,
+        "type": "apartment",
+        "last_updated": "2026-03-18T05:25:00Z"
+      },
+      {
+        "listing_id": "apac-2002-dup",
+        "headline": "Premium 3 BHK listing duplicate feed",
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "APAC",
+        "street": "11 Orchard Rd",
+        "latitude": 1.3521,
+        "longitude": 103.8198,
+        "amount": 3620000,
+        "currency": "INR",
+        "beds": 3,
+        "type": "apartment",
+        "last_updated": "2026-03-19T05:25:00Z"
+      }
+    ]
+  }
+}

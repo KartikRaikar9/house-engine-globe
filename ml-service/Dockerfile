@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 
 	&& pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
+COPY pipeline ./pipeline
 
 EXPOSE 8000
 

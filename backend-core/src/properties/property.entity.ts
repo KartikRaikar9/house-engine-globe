@@ -33,12 +33,11 @@ export class Property {
   @Column({ type: 'varchar', length: 150, nullable: true })
   locality!: string | null;
 
-  // Stored as geography(Point, 4326) in DB; mapped as text here for simplicity
-  @Column({ type: 'geography', spatialFeatureType: 'Point', srid: 4326 })
-  coordinates!: string;
+  // Stored as geography(Point, 4326) in DB; returned as GeoJSON or WKT
+  @Column({ type: 'json', nullable: true })
+  coordinates!: any;
 
   // description_embedding VECTOR(768) in DB; map as simple 'vector' column type
-  // The pgvector TypeORM integration is minimal; we treat it as 'vector' here.
   @Column({ name: 'description_embedding', type: 'vector', nullable: true })
   descriptionEmbedding!: number[] | null;
 

@@ -1,0 +1,4 @@
+id,title,city,country,region,address,lat,lng,price,currency,bedrooms,property_type,listed_at
+apac-2001,"Owner posted 2 BHK apartment",Tokyo,Japan,APAC,"2-8 Shibuya",35.6762,139.6503,3380000,INR,2,apartment,2026-03-17T12:15:00Z
+apac-2002,"Premium 3 BHK listing",Singapore,Singapore,APAC,"11 Orchard Rd",1.3521,103.8198,3620000,INR,3,apartment,2026-03-18T05:25:00Z
+apac-2002-dup,"Premium 3 BHK listing duplicate feed",Singapore,Singapore,APAC,"11 Orchard Rd",1.3521,103.8198,3620000,INR,3,apartment,2026-03-19T05:25:00Z

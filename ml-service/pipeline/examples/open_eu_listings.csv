@@ -1,0 +1,4 @@
+id,title,city,country,region,address,lat,lng,price,currency,bedrooms,property_type,listed_at
+eu-1001,"2 bed apartment near transport",London,UK,Europe,"120 Camden High St",51.5416,-0.1420,3250000,INR,2,apartment,2026-03-12T10:00:00Z
+eu-1002,"3 bed family apartment",Paris,France,Europe,"14 Rue de Rivoli",48.8566,2.3522,3490000,INR,3,apartment,2026-03-15T09:30:00Z
+eu-1003,"Modern city-center apartment",Berlin,Germany,Europe,"7 Friedrichstrasse",52.5200,13.4050,3120000,INR,2,apartment,2026-03-11T07:10:00Z
