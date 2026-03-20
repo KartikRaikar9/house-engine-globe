@@ -1,4 +1,20 @@
-## AeroAbode – Local Development
+## AeroAbode - Geo-Spatial Property Search
+
+AeroAbode is a full-stack real estate platform focused on discoverability through maps and globe visualization.
+
+### Featured highlight: Globe 3D listings
+
+- Interactive Globe 3D view with apartment locations pinned to real coordinates
+- Integrated rent and sale listings visible by city/locality with on-globe markers
+- Quick fly-to navigation from listing cards to exact property location
+
+Open the globe view at:
+
+- `http://localhost:3000/globe`
+
+---
+
+## Local Development
 
 ### Prerequisites
 
@@ -54,7 +70,8 @@ curl http://localhost:8001/docs
   - Reads `DATABASE_URL` and `MODEL_NAME` from environment (see `ml-service/.env.example` for local values).
 
 - **frontend**
-  - Uses `NEXT_PUBLIC_BACKEND_URL` (set to `http://backend-core:4000/api` inside Docker, or `http://localhost:4000/api` when running locally).
+  - Uses `NEXT_PUBLIC_BACKEND_URL` for browser-side requests (set to `http://localhost:4000/api`).
+  - Uses `BACKEND_INTERNAL_URL` for server-side rendering inside Docker (set to `http://backend-core:4000/api`).
 
 ### Core API routes
 
